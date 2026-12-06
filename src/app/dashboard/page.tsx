@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import Icono from "@/components/Icono";
 
 interface User {
   id: string;
@@ -258,7 +259,7 @@ export default function DashboardPage() {
   if (!user) return null;
 
   const roleColor: Record<string, string> = {
-    owner: "bg-purple-100 text-purple-700",
+    owner: "bg-brand-100 text-brand-700",
     admin: "bg-blue-100 text-blue-700",
     member: "bg-gray-100 text-gray-700",
   };
@@ -268,7 +269,7 @@ export default function DashboardPage() {
     logout: "bg-red-50 text-red-700",
     register: "bg-blue-50 text-blue-700",
     refresh: "bg-gray-50 text-gray-600",
-    user_created: "bg-indigo-50 text-indigo-700",
+    user_created: "bg-brand-50 text-brand-700",
     role_change: "bg-amber-50 text-amber-700",
   };
 
@@ -279,7 +280,7 @@ export default function DashboardPage() {
     General: "bg-slate-100 text-slate-700",
     Importante: "bg-red-100 text-red-700",
     Proyecto: "bg-blue-100 text-blue-700",
-    Personal: "bg-purple-100 text-purple-700",
+    Personal: "bg-brand-100 text-brand-700",
     Referencia: "bg-amber-100 text-amber-700",
     Idea: "bg-emerald-100 text-emerald-700",
   };
@@ -290,7 +291,7 @@ export default function DashboardPage() {
       <nav className="bg-white border-b shadow-sm sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <h1 className="text-lg font-bold text-indigo-600">� NovaTech Docs</h1>
+            <h1 className="text-lg font-bold text-brand-600">NovaTech Docs</h1>
             {tenant && (
               <span className="text-sm text-gray-400 hidden sm:inline">
                 {tenant.name}
@@ -326,7 +327,7 @@ export default function DashboardPage() {
             </div>
             <div className="bg-white rounded-xl border p-5">
               <p className="text-sm text-gray-500">Documentos</p>
-              <p className="text-3xl font-bold text-indigo-700">{documents.length}</p>
+              <p className="text-3xl font-bold text-brand-700">{documents.length}</p>
               <p className="text-xs text-gray-400">{documents.filter(d => d.pinned).length} fijados</p>
             </div>
           </div>
@@ -335,14 +336,14 @@ export default function DashboardPage() {
         {/* Tabs */}
         <div className="flex gap-2 mb-6 flex-wrap">
           {(["documents", "team", "audit", "sessions", "settings"] as const).map((t) => {
-            const labels = { documents: "📄 Documentos", team: "👥 Equipo", audit: "📋 Auditoría", sessions: "🔑 Sesiones", settings: "⚙️ Configuración" };
+            const labels = { documents: "Documentos", team: "Equipo", audit: "Auditoría", sessions: "Sesiones", settings: "Configuración" };
             if (t === "settings" && !isOwner) return null;
             if ((t === "sessions") && !isAdmin) return null;
             return (
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition ${tab === t ? "bg-indigo-600 text-white shadow" : "bg-white text-slate-600 border hover:bg-gray-50"}`}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition ${tab === t ? "bg-brand-600 text-white shadow" : "bg-white text-slate-600 border hover:bg-gray-50"}`}
               >
                 {labels[t]}
               </button>
@@ -359,12 +360,12 @@ export default function DashboardPage() {
                 placeholder="Buscar documentos..."
                 value={docSearch}
                 onChange={(e) => setDocSearch(e.target.value)}
-                className="flex-1 border rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="flex-1 border rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
               <select
                 value={docCategory}
                 onChange={(e) => setDocCategory(e.target.value)}
-                className="border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500"
+                className="border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500"
               >
                 <option value="">Todas las categorías</option>
                 {categories.map((c) => (
@@ -377,7 +378,7 @@ export default function DashboardPage() {
                   setDocForm({ title: "", content: "", category: "General" });
                   setShowDocForm(true);
                 }}
-                className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition whitespace-nowrap"
+                className="bg-brand-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-brand-700 transition whitespace-nowrap"
               >
                 + Nuevo Documento
               </button>
@@ -392,7 +393,7 @@ export default function DashboardPage() {
                     value={docForm.title}
                     onChange={(e) => setDocForm({ ...docForm, title: e.target.value })}
                     required
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500"
                     placeholder="Título del documento"
                   />
                 </div>
@@ -401,7 +402,7 @@ export default function DashboardPage() {
                   <select
                     value={docForm.category}
                     onChange={(e) => setDocForm({ ...docForm, category: e.target.value })}
-                    className="border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500"
+                    className="border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500"
                   >
                     {categories.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -414,12 +415,12 @@ export default function DashboardPage() {
                     value={docForm.content}
                     onChange={(e) => setDocForm({ ...docForm, content: e.target.value })}
                     rows={8}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 resize-y"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 resize-y"
                     placeholder="Escribe tu nota o documento aquí..."
                   />
                 </div>
                 <div className="flex gap-3">
-                  <button type="submit" className="bg-indigo-600 text-white px-6 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+                  <button type="submit" className="bg-brand-600 text-white px-6 py-2 rounded-lg text-sm hover:bg-brand-700 transition">
                     {editDoc ? "Guardar Cambios" : "Crear Documento"}
                   </button>
                   <button type="button" onClick={() => { setShowDocForm(false); setEditDoc(null); }} className="px-6 py-2 rounded-lg text-sm border hover:bg-gray-50 transition">
@@ -431,16 +432,16 @@ export default function DashboardPage() {
 
             {documents.length === 0 ? (
               <div className="bg-white rounded-xl border p-12 text-center text-gray-400">
-                <p className="text-4xl mb-3">📄</p>
+                <p className="text-4xl mb-3"><Icono e="📄" className="w-9 h-9 inline-block mb-3" /></p>
                 <p className="font-medium">No hay documentos aún</p>
                 <p className="text-sm mt-1">Crea tu primer documento o nota</p>
               </div>
             ) : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {documents.map((doc) => (
-                  <div key={doc.id} className={`bg-white rounded-xl border shadow-sm p-5 flex flex-col ${doc.pinned ? "ring-2 ring-indigo-200" : ""}`}>
+                  <div key={doc.id} className={`bg-white rounded-xl border shadow-sm p-5 flex flex-col ${doc.pinned ? "ring-2 ring-brand-200" : ""}`}>
                     <div className="flex items-start justify-between mb-2">
-                      <h3 className="font-semibold text-gray-900 line-clamp-1">{doc.pinned && "📌 "}{doc.title}</h3>
+                      <h3 className="font-semibold text-gray-900 line-clamp-1">{doc.pinned && <Icono e="📌" className="w-4 h-4 inline-block mr-1 -mt-0.5 text-brand-600" />}{doc.title}</h3>
                       <span className={`px-2 py-0.5 rounded text-xs font-medium shrink-0 ml-2 ${categoryColor[doc.category] || "bg-gray-100 text-gray-600"}`}>
                         {doc.category}
                       </span>
@@ -449,11 +450,11 @@ export default function DashboardPage() {
                     <div className="mt-4 pt-3 border-t flex items-center justify-between text-xs text-gray-400">
                       <span>{doc.user.name} · {new Date(doc.updatedAt).toLocaleDateString("es-BO")}</span>
                       <div className="flex gap-2">
-                        <button onClick={() => togglePin(doc)} className="hover:text-indigo-600 transition" title={doc.pinned ? "Desfijar" : "Fijar"}>
-                          {doc.pinned ? "📌" : "📍"}
+                        <button onClick={() => togglePin(doc)} className="hover:text-brand-600 transition" title={doc.pinned ? "Desfijar" : "Fijar"}>
+                          <Icono e={doc.pinned ? "📌" : "📍"} className="w-4 h-4" />
                         </button>
-                        <button onClick={() => startEdit(doc)} className="hover:text-indigo-600 transition">✏️</button>
-                        <button onClick={() => deleteDocument(doc.id)} className="hover:text-red-600 transition">🗑️</button>
+                        <button onClick={() => startEdit(doc)} className="hover:text-brand-600 transition"><Icono e="✏️" className="w-4 h-4 inline-block hover:text-brand-600 transition" /></button>
+                        <button onClick={() => deleteDocument(doc.id)} className="hover:text-red-600 transition"><Icono e="🗑️" className="w-4 h-4 inline-block hover:text-red-600 transition" /></button>
                       </div>
                     </div>
                   </div>
@@ -470,7 +471,7 @@ export default function DashboardPage() {
               <div className="mb-4 flex justify-end">
                 <button
                   onClick={() => setShowCreateUser(!showCreateUser)}
-                  className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 transition"
+                  className="bg-brand-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-brand-700 transition"
                 >
                   {showCreateUser ? "Cancelar" : "+ Nuevo Usuario"}
                 </button>
@@ -502,7 +503,7 @@ export default function DashboardPage() {
                     </select>
                   </div>
                   <div className="col-span-2">
-                    <button type="submit" className="bg-indigo-600 text-white px-6 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">Crear</button>
+                    <button type="submit" className="bg-brand-600 text-white px-6 py-2 rounded-lg text-sm hover:bg-brand-700 transition">Crear</button>
                   </div>
                 </form>
               </div>
@@ -677,7 +678,7 @@ export default function DashboardPage() {
                 <input
                   name="name"
                   defaultValue={tenant.name}
-                  className="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500"
+                  className="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500"
                 />
               </div>
               <div>
@@ -689,7 +690,7 @@ export default function DashboardPage() {
                 <label className="block text-sm font-medium mb-1">ID del Tenant</label>
                 <input value={tenant.id} disabled className="w-full border rounded-lg px-3 py-2 text-sm bg-gray-50 text-gray-500 font-mono" />
               </div>
-              <button type="submit" className="bg-indigo-600 text-white px-6 py-2 rounded-lg text-sm hover:bg-indigo-700 transition">
+              <button type="submit" className="bg-brand-600 text-white px-6 py-2 rounded-lg text-sm hover:bg-brand-700 transition">
                 Guardar Cambios
               </button>
             </form>
